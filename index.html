@@ -140,10 +140,19 @@ h3 { font-family: var(--serif); font-size: 1.3125rem; line-height: 1.3; letter-s
 .featured .context { margin-top: .5rem; font-size: .9375rem; color: var(--muted); }
 .featured p { max-width: 38rem; text-wrap: pretty; font-family: var(--serif); font-size: 1.125rem; line-height: 1.6; }
 .featured p.stack, .featured p.context { font-family: var(--sans); font-size: .9375rem; }
+.featured p.note { font-family: var(--sans); font-size: .8125rem; line-height: 1.45; }
 .result { display: inline-block; margin-top: 1rem; padding: .35rem .75rem; border-radius: 8px; background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--text)); font-size: .9375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .featured .stack { margin-top: 1rem; }
 .repo { display: inline-flex; align-items: center; gap: .35rem; margin-top: 1rem; color: var(--accent); font-size: .9375rem; font-weight: 500; text-decoration: none; }
 .repo:hover { text-decoration: underline; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1rem; }
+.links .repo { margin-top: 0; }
+.live { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .95rem; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: .9375rem; font-weight: 600; text-decoration: none; transition: transform .1s ease-out, background-color .2s; }
+.live:hover { background: color-mix(in oklch, var(--accent) 88%, var(--text)); }
+.live:active { transform: scale(0.97); }
+.live svg { transition: transform .25s var(--ease); }
+.live:hover svg { transform: translate(2px, -2px); }
+.note { margin-top: .6rem; color: var(--muted); font-size: .8125rem; }
 .repo svg, .more a svg { transition: transform .25s var(--ease); }
 .repo:hover svg, .more a:hover svg { transform: translate(2px, -2px); }
 
@@ -290,6 +299,51 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
     <div class="wrap">
       <h2>Selected work</h2>
       <ul class="featured">
+        <li>
+          <div>
+            <h3>LLM Security RAG</h3>
+            <p class="context">Retrieval-augmented assistant, deployed</p>
+            <figure class="viz">
+              <svg viewBox="0 0 360 298" role="img" aria-label="RAG pipeline: a question, with follow-ups rewritten as standalone questions, first checks a semantic cache that answers repeats in about one second with zero tokens. On a miss, hybrid search combines vectors and BM25 with reciprocal rank fusion. A cross-encoder gate then decides whether the evidence is strong enough: if not, the assistant refuses without calling the LLM. Otherwise the LLM on Groq answers from numbered sources, a citation check runs, and the answer is returned with its cited pages.">
+                <defs><marker id="ah5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ah"/></marker></defs>
+                <rect x="0.5" y="0.5" width="219" height="40" rx="10" class="box"/>
+                <text x="12" y="18" class="h">Question</text><text x="12" y="33" class="m">follow-ups rewritten as standalone</text>
+                <path d="M110 41 L110 50" class="ln" marker-end="url(#ah5)"/>
+                <rect x="0.5" y="52.5" width="219" height="40" rx="10" class="box"/>
+                <text x="12" y="70" class="h">Semantic cache</text><text x="12" y="85" class="m">repeated question?</text>
+                <path d="M220 72 L240 72" class="ln" marker-end="url(#ah5)"/>
+                <rect x="242.5" y="56.5" width="117" height="32" rx="8" class="box"/>
+                <text x="301" y="70" class="t" text-anchor="middle">Cached answer</text><text x="301" y="83" class="m" text-anchor="middle">~1 s, 0 tokens</text>
+                <path d="M110 93 L110 102" class="ln" marker-end="url(#ah5)"/>
+                <rect x="0.5" y="104.5" width="219" height="40" rx="10" class="box"/>
+                <text x="12" y="122" class="h">Hybrid search</text><text x="12" y="137" class="m">vectors + BM25, fused with RRF</text>
+                <path d="M110 145 L110 154" class="ln" marker-end="url(#ah5)"/>
+                <rect x="0.5" y="156.5" width="219" height="40" rx="10" class="box key"/>
+                <text x="12" y="174" class="h">Cross-encoder gate</text><text x="12" y="189" class="m">is the evidence strong enough?</text>
+                <path d="M220 176 L240 176" class="ln" marker-end="url(#ah5)"/>
+                <rect x="242.5" y="160.5" width="117" height="32" rx="8" class="box"/>
+                <text x="301" y="174" class="t" text-anchor="middle">Refuse</text><text x="301" y="187" class="m" text-anchor="middle">no LLM call</text>
+                <path d="M110 197 L110 206" class="ln" marker-end="url(#ah5)"/>
+                <rect x="0.5" y="208.5" width="219" height="40" rx="10" class="box"/>
+                <text x="12" y="226" class="h">LLM on Groq</text><text x="12" y="241" class="m">numbered sources, citation check</text>
+                <path d="M110 249 L110 258" class="ln" marker-end="url(#ah5)"/>
+                <rect x="0.5" y="260.5" width="219" height="36" rx="10" class="box"/>
+                <text x="110" y="283" class="t" text-anchor="middle">Answer + cited pages</text>
+              </svg>
+              <figcaption>Every step was kept only if it improved a hand-written evaluation set.</figcaption>
+            </figure>
+          </div>
+          <div>
+            <p>A question-answering assistant for developers building LLM apps. It answers from the OWASP Top 10 for LLM Applications 2026, NIST AI 600-1 and the OWASP Prompt Injection cheat sheet, cites the page behind every answer, and refuses questions the documents don't cover. Built in plain Python, with each design choice measured before it was kept.</p>
+            <span class="result">Right source in the top 4: 96% (vector-only: 88%)</span>
+            <p class="stack">Python · Chroma · BM25 · sentence-transformers · Groq · Streamlit</p>
+            <div class="links">
+              <a class="live" href="https://llm-security-rag.streamlit.app">Try it live <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="repo" href="https://github.com/SalahEddineGhezaiel/LLM-Security-RAG">View code <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <p class="note">The demo needs a free Groq API key and may take a minute to wake up.</p>
+          </div>
+        </li>
         <li>
           <div>
             <h3>Fashion Recommendation System</h3>
@@ -525,7 +579,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
         <div><dt>Languages</dt><dd>Arabic (fluent), English (C1), French (B1)</dd></div>
       </dl>
       <ul class="extra">
-        <li>Competed in La Nuit de l'Info (2022, 2023, 2024), a 24-hour national team hackathon.</li>
+        <li>Competed in five editions of La Nuit de l'Info (2022 to 2026), a 24-hour national team hackathon.</li>
         <li>Honorable Mention at the 2025 ICPC Tunisian Collegiate Programming Contest (TCPC). <a class="cert" href="tcpc-2025-certificate.pdf" download="SalahGhezaiel_TCPC2025_Certificate.pdf">Certificate (PDF)</a></li>
       </ul>
     </div>
